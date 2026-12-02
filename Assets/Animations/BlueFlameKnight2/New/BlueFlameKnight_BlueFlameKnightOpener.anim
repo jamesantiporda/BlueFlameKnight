@@ -77831,11 +77831,11 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 5.0416665
+  - time: 5
     functionName: StartMoveEnemyToPoint
     data: 
     objectReferenceParameter: {fileID: 0}
-    floatParameter: 0.167
+    floatParameter: 0.208
     intParameter: 0
     messageOptions: 0
   - time: 5.2083335

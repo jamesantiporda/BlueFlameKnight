@@ -7,10 +7,12 @@ public class ABFKRecoveryState : EnemyRecoveryState
     private Transform _playerTransform;
     private Vector3 _direction;
     private float _lookSpeed;
+    private BossAttack _backswingAttack;
 
     public ABFKRecoveryState(Enemy enemy, EnemyStateMachine enemyStateMachine) : base(enemy, enemyStateMachine)
     {
         _playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        _backswingAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.backswingAttackIndex);
     }
 
     public override void AnimationTriggerEvent(Enemy.AnimationTriggerType triggerType)
@@ -46,6 +48,27 @@ public class ABFKRecoveryState : EnemyRecoveryState
         {
             // Target is to the left (lead rotates counter-clockwise when viewed from above).
             enemy.SetAnimationTrigger("WalkLeft");
+        }
+
+        // Backswing check
+        if (_backswingAttack != null && dotProduct < 0f)
+        {
+            var ctx = AttackContext.Build(enemy, _playerTransform);
+
+            bool valid = true;
+            foreach (var condition in _backswingAttack.conditions)
+            {
+                if (condition == null) continue;
+                if (!condition.IsMet(ctx)) { valid = false; break; }
+            }
+
+            if (valid)
+            {
+                enemy.ResetAnimationTriggers();
+
+                enemy.IsBackswinging = true;
+                enemy.StateMachine.ChangeState(enemy.AttackState);
+            }
         }
 
         //enemy.RotateEnemy(moveDirection, 5f);

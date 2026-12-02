@@ -29,6 +29,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     public bool IsTurningClockwise { get; set; }
     public bool IsMovingWhileAttacking { get; set; }
+    public bool IsBackswinging { get; set; }
 
     public bool isActivated = false;
     public bool UsesCharacterController = false;
@@ -119,6 +120,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     public bool hasOpeningAttack = false;
     public int openingAttackIndex;
+    public int backswingAttackIndex;
 
     #endregion
 
@@ -155,6 +157,8 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
         IsAggroed = false;
 
         IsDead = false;
+
+        IsBackswinging = false;
 
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
 
@@ -263,7 +267,6 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     {
         CurrentAttackDamage = damage;
     }
-
     #endregion
 
     #region Movement functions
@@ -321,24 +324,6 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     {
         transform.RotateAround(transform.position, Vector3.up, 4 * speed * Time.deltaTime);
     }
-    #endregion
-
-    #region Distance Checks
-
-    public void SetAggroStatus(bool isAggroed)
-    {
-        IsAggroed = isAggroed;
-    }
-
-    public void SetWithinStrikingDistance(bool isWithinStrikingDistance)
-    {
-        IsWithinStrikingDistance = isWithinStrikingDistance;
-    }
-
-    protected virtual void SetGrabPosition()
-    {
-
-    }
 
     public void StartMoveEnemyTowardsTarget(float speed)
     {
@@ -390,7 +375,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     public void SetTargetToPlayer()
     {
-        if(playerTransform == null)
+        if (playerTransform == null)
         {
             playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         }
@@ -412,7 +397,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     public void SetTargetPointToPlayer()
     {
-        if(playerTransform == null)
+        if (playerTransform == null)
         {
             playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         }
@@ -454,6 +439,24 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
         currentTargetDirection = new Vector3(currentTargetDirection.x, 0.0f, z);
 
         currentTargetDirection.Normalize();
+    }
+    #endregion
+
+    #region Distance Checks
+
+    public void SetAggroStatus(bool isAggroed)
+    {
+        IsAggroed = isAggroed;
+    }
+
+    public void SetWithinStrikingDistance(bool isWithinStrikingDistance)
+    {
+        IsWithinStrikingDistance = isWithinStrikingDistance;
+    }
+
+    protected virtual void SetGrabPosition()
+    {
+
     }
 
     #endregion

@@ -40,8 +40,13 @@ public class ABFKAttackState : EnemyAttackState
 
         if (enemy.hasOpeningAttack && !openerUsed)
         {
-            _currentAttack = enemy.AttackSelector.ReturnOpeningAttack(enemy.openingAttackIndex);
+            _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.openingAttackIndex);
             openerUsed = true;
+        }
+        else if(enemy.IsBackswinging)
+        {
+            _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.backswingAttackIndex);
+            enemy.IsBackswinging = false;
         }
         else
         {

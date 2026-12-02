@@ -67,7 +67,7 @@ public class AttackSelector
         return _candidates[_candidates.Count - 1].atk;
     }
 
-    public BossAttack ReturnOpeningAttack(int index)
+    public BossAttack ReturnAttackAtIndex(int index)
     {
         return _attacks[index];
     }

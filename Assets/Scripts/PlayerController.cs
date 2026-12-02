@@ -73,6 +73,9 @@ namespace itsSALT.FinalCharacterController
         public float lookLimitV = 70f;
         public float lockSpeed = 5f;
 
+        [Header("Combat Settings")]
+        public bool infiniteHP = false;
+
         private PlayerLocomotionInput _playerLocomotionInput;
         private PlayerCombatInput _playerCombatInput;
         private PlayerState _playerState;
@@ -510,7 +513,9 @@ namespace itsSALT.FinalCharacterController
         public void TakeDamage(int damage)
         {
             IsDrinking = false;
-            _health.TakeDamage(damage);
+
+            if(!infiniteHP)
+                _health.TakeDamage(damage);
         }
 
         public void DecreaseStamina(int val)

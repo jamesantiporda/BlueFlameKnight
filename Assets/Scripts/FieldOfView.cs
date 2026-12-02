@@ -164,7 +164,7 @@ public class FieldOfView : MonoBehaviour
             return;
         }
 
-        Debug.Log("targets: " + seenTargets.Count);
+        //Debug.Log("targets: " + seenTargets.Count);
 
         Dictionary<float, Transform> targetMap = new Dictionary<float, Transform>();
 
@@ -186,7 +186,7 @@ public class FieldOfView : MonoBehaviour
             targetMap.Add(signedDot, seenTargets[i]);
         }
 
-        Debug.Log("Signed dots: " + signedDots.Length);
+        //Debug.Log("Signed dots: " + signedDots.Length);
 
         Array.Sort(signedDots);
 
@@ -194,7 +194,7 @@ public class FieldOfView : MonoBehaviour
 
         for(int i = 0; i < signedDots.Length; i++)
         {
-            Debug.Log("target " + i + ": " + signedDots[i]);
+            //Debug.Log("target " + i + ": " + signedDots[i]);
 
             if (targetMap[signedDots[i]] == targetObject.transform)
             {
@@ -202,7 +202,7 @@ public class FieldOfView : MonoBehaviour
             }
         }
 
-        Debug.Log("target index: " + currentTargetIndex);
+        //Debug.Log("target index: " + currentTargetIndex);
 
         if(right && currentTargetIndex < signedDots.Length - 1)
         {
