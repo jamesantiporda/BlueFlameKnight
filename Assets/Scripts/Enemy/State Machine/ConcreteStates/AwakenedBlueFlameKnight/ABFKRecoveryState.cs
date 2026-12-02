@@ -66,6 +66,8 @@ public class ABFKRecoveryState : EnemyRecoveryState
             {
                 enemy.ResetAnimationTriggers();
 
+                enemy.animator.CrossFade("Idle", 0f, 0, 0f);
+
                 enemy.IsBackswinging = true;
                 enemy.StateMachine.ChangeState(enemy.AttackState);
             }

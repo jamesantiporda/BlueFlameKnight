@@ -17,6 +17,7 @@ MonoBehaviour:
   baseWeight: 0
   conditions:
   - rid: 2155726738534957094
+  - rid: 2155726738534957151
   modifiers: []
   references:
     version: 2
@@ -26,3 +27,7 @@ MonoBehaviour:
       data:
         min: 0
         max: 2
+    - rid: 2155726738534957151
+      type: {class: RNGCondition, ns: , asm: Assembly-CSharp}
+      data:
+        percentage: 0.5
