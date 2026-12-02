@@ -59,8 +59,8 @@ public class ABFKAttackState : EnemyAttackState
         if (_currentAttack == null)
         {
             // Nothing valid right now: reposition instead of forcing an attack
-            Debug.Log("No valid attack, going to ChaseState");
-            enemy.StateMachine.ChangeState(enemy.ChaseState);
+            Debug.Log("No valid attack, going to ReadyState");
+            enemy.StateMachine.ChangeState(enemy.ReadyState);
             return;
         }
 

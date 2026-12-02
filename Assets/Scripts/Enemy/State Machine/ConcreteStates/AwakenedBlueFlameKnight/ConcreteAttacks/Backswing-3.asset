@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Backswing-3
   m_EditorClassIdentifier: 
   attackNo: -3
-  cooldown: 4
+  cooldown: 0
   baseWeight: 0
   conditions:
   - rid: 2155726738534957094
