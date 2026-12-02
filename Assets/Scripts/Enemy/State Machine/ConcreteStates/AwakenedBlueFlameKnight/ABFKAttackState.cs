@@ -101,16 +101,10 @@ public class ABFKAttackState : EnemyAttackState
             enemy.MoveEnemy(Vector3.zero);
         }
 
-        // Backswing attack
-        if (enemy.IsTurningClockwise)
-        {
-            enemy.RotateEnemyClockwise(180f);
-        }
-
         // Rotate towards player while attacking
         if (enemy.IsTracking)
         {
-            enemy.RotateEnemy(moveDirection, 7f);
+            enemy.RotateEnemy(moveDirection, enemy.TrackingSpeed);
         }
 
         if (!enemy.IsAttacking)

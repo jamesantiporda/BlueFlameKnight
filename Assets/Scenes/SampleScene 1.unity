@@ -19579,7 +19579,6 @@ MonoBehaviour:
   lookLimitV: 70
   lockSpeed: 5
   infiniteHP: 1
-  isInvulnerable: 0
   knockbackDirection: {x: 0, y: 0, z: 0}
   deathSFX: {fileID: 8300000, guid: 404374b93abf6584c82cf3e7f08cc0aa, type: 3}
 --- !u!114 &2019009404

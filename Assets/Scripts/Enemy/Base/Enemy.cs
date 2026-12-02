@@ -40,6 +40,8 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     public float TargetOffset { get; private set; } = 0f;
 
+    public float TrackingSpeed { get; private set; } = 7f;
+
     protected bool isTouchingPlayer = false;
 
     private Transform currentTarget;
@@ -515,6 +517,11 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
         IsAttacking = false;
     }
 
+    public void SetTrackingSpeed(float speed)
+    {
+        TrackingSpeed = speed;
+    }
+
     public void StartTracking()
     {
         IsTracking = true;
@@ -524,6 +531,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     {
         IsTracking = false;
 
+        TrackingSpeed = 7f;
         ResetTargetOffset();
     }
 
