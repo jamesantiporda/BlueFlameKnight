@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class ABFKRecoveryState : EnemyRecoveryState
 {
+    private const float ROTATION_THRESHOLD = 10f;
+
     private Transform _playerTransform;
     private Vector3 _direction;
     private float _lookSpeed;
@@ -28,24 +30,23 @@ public class ABFKRecoveryState : EnemyRecoveryState
 
         Vector3 targetPosition = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);
 
-        Vector3 moveDirection = (targetPosition - enemy.transform.position).normalized;
+        Vector3 moveDirection = (targetPosition - enemy.transform.position);
+
+        moveDirection = new Vector3(moveDirection.x, 0.0f, moveDirection.z);
 
         float dotProduct = Vector3.Dot(enemy.transform.forward, moveDirection);
 
-        if (Mathf.Approximately(dotProduct, 0f))
-        {
-            // Target is straight ahead.
-            enemy.StateMachine.ChangeState(enemy.IdleState);
-        }
-        else if (dotProduct > 0f)
+        float angleToPlayer = Vector3.SignedAngle(enemy.transform.forward, moveDirection, Vector3.up);
+
+        if (angleToPlayer > ROTATION_THRESHOLD)
         {
             // Target is to the right (head rotates clockwise when viewed from above).
-            enemy.SetAnimationTrigger("WalkRight");
+            enemy.SetAnimationTrigger("TurnRight");
         }
-        else if (dotProduct < 0f)
+        else if (angleToPlayer < ROTATION_THRESHOLD)
         {
             // Target is to the left (lead rotates counter-clockwise when viewed from above).
-            enemy.SetAnimationTrigger("WalkLeft");
+            enemy.SetAnimationTrigger("TurnLeft");
         }
 
         // Backswing check

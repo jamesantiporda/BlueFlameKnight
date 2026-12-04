@@ -3241,6 +3241,18 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 247dde11577b0ba4e880370d1110aa9b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 247dde11577b0ba4e880370d1110aa9b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 247dde11577b0ba4e880370d1110aa9b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 247dde11577b0ba4e880370d1110aa9b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -3937,6 +3949,7 @@ MonoBehaviour:
   rangedAttackEmissionPoint: {fileID: 1443748868}
   isActivated: 1
   UsesCharacterController: 0
+  logStateTransitions: 0
   RandomMovementRange: 5
   RandomMovementSpeed: 1
   RotationSpeed: 1
@@ -3954,6 +3967,10 @@ MonoBehaviour:
   bladeSlamSFX:
   - {fileID: 8300000, guid: a65fea21393d7884aacabaf2062aa8e3, type: 3}
   deathSFX: {fileID: 8300000, guid: 404374b93abf6584c82cf3e7f08cc0aa, type: 3}
+  attacks: []
+  hasOpeningAttack: 0
+  openingAttackIndex: 0
+  backswingAttackIndex: 0
   grabStabSFX: {fileID: 8300000, guid: bee9e18c9c5281249be5baf5b38874eb, type: 3}
   swordHitGroundSFX: {fileID: 8300000, guid: e44a709438b943e46b811cf3200c60aa, type: 3}
   jumpSFX: {fileID: 8300000, guid: fa19eea6a738bf24fae15135981bac28, type: 3}
@@ -3992,7 +4009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthBar: {fileID: 321113651}
-  maxHealth: 100
+  maxHealth: 45000
   currentHealth: 0
   healIncreaseRate: 2
 --- !u!1 &646736790
@@ -13858,6 +13875,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicFadeRate: 0.5
+  hasSecondaryLoop: 0
+  secondaryLoop: {fileID: 0}
+  initialLoopLength: 0
 --- !u!4 &1624345728 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4250f20aa25bd44449e693e47037f3dd, type: 3}
@@ -17503,6 +17523,7 @@ MonoBehaviour:
   lookSenseV: 0.1
   lookLimitV: 70
   lockSpeed: 5
+  infiniteHP: 0
   knockbackDirection: {x: 0, y: 0, z: 0}
   deathSFX: {fileID: 8300000, guid: 404374b93abf6584c82cf3e7f08cc0aa, type: 3}
 --- !u!114 &2019009404
