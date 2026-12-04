@@ -24,8 +24,6 @@ public class ABFKRecoveryState : EnemyRecoveryState
     {
         base.EnterState();
 
-        Debug.Log("Recovery State");
-
         enemy.MoveEnemy(Vector3.zero);
 
         Vector3 targetPosition = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);

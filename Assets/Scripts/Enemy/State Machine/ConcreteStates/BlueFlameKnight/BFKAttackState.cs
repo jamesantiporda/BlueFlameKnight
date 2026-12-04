@@ -22,8 +22,6 @@ public class BFKAttackState : EnemyAttackState
     {
         base.EnterState();
 
-        Debug.Log("Attack State");
-
         _attackTimer = 0.0f;
 
         enemy.MoveEnemy(Vector3.zero);

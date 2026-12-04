@@ -17,6 +17,9 @@ public class EnemyDeactivatedState : EnemyState
     public override void EnterState()
     {
         base.EnterState();
+
+        if (enemy.logStateTransitions)
+            Debug.Log("Deactivated State");
     }
 
     public override void ExitState()

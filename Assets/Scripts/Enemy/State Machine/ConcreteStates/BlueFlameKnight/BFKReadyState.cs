@@ -32,8 +32,6 @@ public class BFKReadyState : EnemyReadyState
 
         enemy.MoveEnemy(Vector3.zero);
 
-        Debug.Log("Ready State");
-
         _decisionTimer = 0.0f;
         _decision = -1;
         _decisionCount = 0;

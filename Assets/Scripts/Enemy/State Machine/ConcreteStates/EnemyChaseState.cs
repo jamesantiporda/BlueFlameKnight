@@ -17,6 +17,9 @@ public class EnemyChaseState : EnemyState
     public override void EnterState()
     {
         base.EnterState();
+
+        if (enemy.logStateTransitions)
+            Debug.Log("Chase State");
     }
 
     public override void ExitState()

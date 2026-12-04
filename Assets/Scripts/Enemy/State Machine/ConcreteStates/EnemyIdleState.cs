@@ -22,6 +22,9 @@ public class EnemyIdleState : EnemyState
     public override void EnterState()
     {
         base.EnterState();
+
+        if (enemy.logStateTransitions)
+            Debug.Log("Idle State");
     }
 
     public override void ExitState()

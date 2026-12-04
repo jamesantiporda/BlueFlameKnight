@@ -18,6 +18,9 @@ public class EnemyDieState : EnemyState
     {
         base.EnterState();
 
+        if (enemy.logStateTransitions)
+            Debug.Log("Die State");
+
         enemy.animator.SetTrigger("Die");
     }
 

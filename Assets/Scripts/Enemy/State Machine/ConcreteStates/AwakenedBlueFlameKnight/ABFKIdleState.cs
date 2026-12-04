@@ -23,8 +23,6 @@ public class ABFKIdleState : EnemyIdleState
 
         _timer = 0.0f;
 
-        Debug.Log("Idle State");
-
         enemy.SetAnimationTrigger("WalkForward");
     }
 

@@ -19,6 +19,9 @@ public class EnemyReadyState : EnemyState
     public override void EnterState()
     {
         base.EnterState();
+
+        if (enemy.logStateTransitions)
+            Debug.Log("Ready State");
     }
 
     public override void ExitState()

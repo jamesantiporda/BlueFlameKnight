@@ -17,6 +17,9 @@ public class EnemyAttackState : EnemyState
     public override void EnterState()
     {
         base.EnterState();
+
+        if(enemy.logStateTransitions)
+            Debug.Log("Attack State");
     }
 
     public override void ExitState()

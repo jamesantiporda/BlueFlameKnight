@@ -16,6 +16,9 @@ public class EnemyRecoveryState : EnemyState
     public override void EnterState()
     {
         base.EnterState();
+
+        if (enemy.logStateTransitions)
+            Debug.Log("Recovery State");
     }
 
     public override void ExitState()

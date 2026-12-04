@@ -31,8 +31,10 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     public bool IsMovingWhileAttacking { get; set; }
     public bool IsBackswinging { get; set; }
 
+    [Header("Enemy Settings")]
     public bool isActivated = false;
     public bool UsesCharacterController = false;
+    public bool logStateTransitions = false;
 
     public bool IsDead { get; set; }
 

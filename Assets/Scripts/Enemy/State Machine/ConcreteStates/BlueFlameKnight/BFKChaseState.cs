@@ -25,8 +25,6 @@ public class BFKChaseState : EnemyChaseState
     {
         base.EnterState();
 
-        Debug.Log("Chase State");
-
         enemy.SetAnimationTrigger("Run");
 
         _outOfRangeTimer = 0.0f;
