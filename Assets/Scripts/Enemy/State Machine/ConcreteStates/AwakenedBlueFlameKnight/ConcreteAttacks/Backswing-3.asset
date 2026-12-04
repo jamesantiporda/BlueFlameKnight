@@ -15,6 +15,9 @@ MonoBehaviour:
   attackNo: -3
   cooldown: 0
   baseWeight: 0
+  hasFollowUp: 0
+  followUpId: 0
+  followUpChance: 0.5
   conditions:
   - rid: 2155726738534957094
   - rid: 2155726738534957151

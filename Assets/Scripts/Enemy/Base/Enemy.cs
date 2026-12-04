@@ -126,6 +126,9 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     public int openingAttackIndex;
     public int backswingAttackIndex;
 
+    public bool IsFollowingUp { get; set; } = false;
+    public int CurrentFollowUp { get; set; }
+
     #endregion
 
     private void Awake()

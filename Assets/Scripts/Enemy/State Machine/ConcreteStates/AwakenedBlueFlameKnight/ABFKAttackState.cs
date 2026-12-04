@@ -41,6 +41,12 @@ public class ABFKAttackState : EnemyAttackState
             _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.openingAttackIndex);
             openerUsed = true;
         }
+        else if(enemy.IsFollowingUp)
+        {
+            Debug.Log("Follow Up triggered");
+            _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.CurrentFollowUp);
+            enemy.IsFollowingUp = false;
+        }
         else if(enemy.IsBackswinging)
         {
             _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.backswingAttackIndex);
@@ -108,7 +114,28 @@ public class ABFKAttackState : EnemyAttackState
         if (!enemy.IsAttacking)
         {
             enemy.ResetAttackType();
-            enemy.StateMachine.ChangeState(enemy.RecoveryState);
+
+            if(_currentAttack.hasFollowUp)
+            {
+                enemy.AttackSelector.RegisterUsed(_currentAttack);
+
+                float random = Random.Range(0.0f, 1.0f);
+
+                if(random <= _currentAttack.followUpChance)
+                {
+                    enemy.IsFollowingUp = true;
+                    enemy.CurrentFollowUp = _currentAttack.followUpId;
+                    EnterState();
+                }
+                else
+                {
+                    enemy.StateMachine.ChangeState(enemy.RecoveryState);
+                }
+            }
+            else
+            {
+                enemy.StateMachine.ChangeState(enemy.RecoveryState);
+            }
         }
     }
 
