@@ -4110,8 +4110,7 @@ MonoBehaviour:
   RandomMovementSpeed: 1
   RotationSpeed: 1
   SprintSpeed: 2
-  damageCounter: 0
-  damageThreshold: 5
+  damageCounterResetTime: 5
   damagedSFX: {fileID: 8300000, guid: f0ee62395b9bb754fab53d3ddf404e24, type: 3}
   footstepsSFX:
   - {fileID: 8300000, guid: 90ca883b4a9cea643a76193d83973017, type: 3}
@@ -13639,8 +13638,7 @@ MonoBehaviour:
   RandomMovementSpeed: 1
   RotationSpeed: 1
   SprintSpeed: 2
-  damageCounter: 0
-  damageThreshold: 5
+  damageCounterResetTime: 10
   damagedSFX: {fileID: 8300000, guid: f0ee62395b9bb754fab53d3ddf404e24, type: 3}
   footstepsSFX:
   - {fileID: 8300000, guid: 90ca883b4a9cea643a76193d83973017, type: 3}
@@ -13663,6 +13661,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9138ea9579b0c2c47901842f7108aaf4, type: 2}
   - {fileID: 11400000, guid: 04f4c3a0ee4f4844e9b8ca240c6d6654, type: 2}
   - {fileID: 11400000, guid: 199455191c3595a4f9720bbe36b266d3, type: 2}
+  - {fileID: 11400000, guid: 9e339840e41866d409df8f534a35852e, type: 2}
   hasOpeningAttack: 1
   openingAttackIndex: 0
   backswingAttackIndex: 1

@@ -3954,8 +3954,7 @@ MonoBehaviour:
   RandomMovementSpeed: 1
   RotationSpeed: 1
   SprintSpeed: 2
-  damageCounter: 0
-  damageThreshold: 5
+  damageCounterResetTime: 10
   damagedSFX: {fileID: 8300000, guid: f0ee62395b9bb754fab53d3ddf404e24, type: 3}
   footstepsSFX:
   - {fileID: 8300000, guid: 90ca883b4a9cea643a76193d83973017, type: 3}

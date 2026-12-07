@@ -90,22 +90,6 @@ public class ABFKReadyState : EnemyReadyState
 
             enemy.MoveEnemy(Vector3.zero);
 
-            // RETREAT DECISION
-
-            float sqr_distance = (enemy.transform.position - targetPosition).sqrMagnitude;
-
-            if (enemy.damageCounter >= enemy.damageThreshold )
-            {
-                int retreat_random = Random.Range(0, 4);
-
-                if (retreat_random == 0)
-                {
-                    enemy.StateMachine.ChangeState(enemy.RetreatState);
-
-                    return;
-                }
-            }
-
             _decision = Random.Range(0, 5);
 
             _decisionTimer = Random.Range(1.0f, 2f);

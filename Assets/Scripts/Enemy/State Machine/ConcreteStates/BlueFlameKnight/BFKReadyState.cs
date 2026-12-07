@@ -68,7 +68,7 @@ public class BFKReadyState : EnemyReadyState
 
             // RETREAT DECISION
 
-            if (enemy.damageCounter >= enemy.damageThreshold)
+            if (enemy.DamageCounter >= 3)
             {
                 int retreat_random = Random.Range(0, 4);
 

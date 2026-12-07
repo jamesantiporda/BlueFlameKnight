@@ -114,8 +114,11 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: Retreat
+    m_ConditionEvent: Attack
     m_EventTreshold: 0
+  - m_ConditionMode: 6
+    m_ConditionEvent: AttackNo
+    m_EventTreshold: 100
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8316196654110495437}
   m_Solo: 0
@@ -301,25 +304,25 @@ AnimatorStateMachine:
     m_Position: {x: 280, y: 100, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3519873529260027231}
-    m_Position: {x: 590, y: -410, z: 0}
+    m_Position: {x: 650, y: -390, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7002786177788399512}
-    m_Position: {x: 610, y: -760, z: 0}
+    m_Position: {x: 650, y: -450, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 8644463017810933045}
-    m_Position: {x: 890, y: -330, z: 0}
+    m_Position: {x: 760, y: -340, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2222205475324065616}
-    m_Position: {x: 430, y: -340, z: 0}
+    m_Position: {x: 540, y: -340, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1031366728685273039}
-    m_Position: {x: 580, y: -260, z: 0}
+    m_Position: {x: 650, y: -280, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2886767571430300733}
-    m_Position: {x: 780, y: -590, z: 0}
+    m_Position: {x: 900, y: -520, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 8775058985182231881}
-    m_Position: {x: 300, y: -620, z: 0}
+    m_Position: {x: 420, y: -520, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5894266849950511682}
     m_Position: {x: -420, y: -40, z: 0}
@@ -340,7 +343,7 @@ AnimatorStateMachine:
     m_Position: {x: 20, y: -410, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8316196654110495437}
-    m_Position: {x: 610, y: -670, z: 0}
+    m_Position: {x: 700, y: -20, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -628649432246846475}
     m_Position: {x: 20, y: -330, z: 0}

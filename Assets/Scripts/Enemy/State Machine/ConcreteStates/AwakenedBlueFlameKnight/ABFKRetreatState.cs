@@ -21,8 +21,6 @@ public class ABFKRetreatState : EnemyRetreatState
 
         enemy.ResetAnimationTriggers();
 
-        enemy.damageCounter = 0;
-
         enemy.animator.SetTrigger("Retreat");
     }
 

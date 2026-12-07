@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93059d52f04105448ac620d870c47b9d, type: 3}
+  m_Name: JumpBack100
+  m_EditorClassIdentifier: 
+  attackNo: 100
+  cooldown: 10
+  restTime: 1
+  baseWeight: 2
+  hasFollowUp: 0
+  followUpId: 0
+  followUpChance: 1
+  conditions:
+  - rid: 2155726851370123326
+  - rid: 2155726851370123328
+  modifiers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2155726851370123326
+      type: {class: DamageCounterCondition, ns: , asm: Assembly-CSharp}
+      data:
+        damageCountThreshold: 3
+    - rid: 2155726851370123328
+      type: {class: RangeCondition, ns: , asm: Assembly-CSharp}
+      data:
+        min: 0
+        max: 3

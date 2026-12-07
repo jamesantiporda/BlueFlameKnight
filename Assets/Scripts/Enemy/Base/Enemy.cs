@@ -99,8 +99,10 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     #region General Variables
 
-    public int damageCounter = 0;
-    public int damageThreshold = 5;
+    public int DamageCounter { get; private set; } = 0;
+
+    public float damageCounterResetTime = 5f;
+    private float damageCounterResetTimer = 0.0f;
 
     protected Vector3 grabPosition = Vector3.zero;
 
@@ -202,6 +204,15 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
         {
             damageCDTimer -= Time.deltaTime;
         }
+
+        if(damageCounterResetTimer > 0f)
+        {
+            damageCounterResetTimer -= Time.deltaTime;
+        }
+        else
+        {
+            DamageCounter = 0;
+        }
     }
 
     private void FixedUpdate()
@@ -271,6 +282,11 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     public void SetAttackDamage(int damage)
     {
         CurrentAttackDamage = damage;
+    }
+
+    public void ResetDamageCounter()
+    {
+        DamageCounter = 0;
     }
     #endregion
 
@@ -472,7 +488,8 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     {
         if ((damageCDTimer <= 0.0f))
         {
-            damageCounter++;
+            DamageCounter++;
+            damageCounterResetTimer = damageCounterResetTime;
 
             SoundFXManager.instance.PlaySoundFXClip(damagedSFX, transform, 0.5f);
 
