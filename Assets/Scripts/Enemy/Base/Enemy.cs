@@ -29,7 +29,6 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
 
     public bool IsTurningClockwise { get; set; }
     public bool IsMovingWhileAttacking { get; set; }
-    public bool IsBackswinging { get; set; }
 
     [Header("Enemy Settings")]
     public bool isActivated = false;
@@ -126,8 +125,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     public int openingAttackIndex;
     public int backswingAttackIndex;
 
-    public bool IsFollowingUp { get; set; } = false;
-    public int CurrentFollowUp { get; set; }
+    public BossAttack CurrentAttack { get; set; } = null;
 
     public float RestTime { get; set; } = 0f;
 
@@ -166,8 +164,6 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
         IsAggroed = false;
 
         IsDead = false;
-
-        IsBackswinging = false;
 
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
 

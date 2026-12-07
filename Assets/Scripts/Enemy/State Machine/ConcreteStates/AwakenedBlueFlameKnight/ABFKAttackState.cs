@@ -7,7 +7,6 @@ public class ABFKAttackState : EnemyAttackState
     private float _attackTimer;
     private Transform _playerTransform;
     private float _movementSpeed = 1.75f;
-    private BossAttack _currentAttack;
 
     private bool openerUsed = false;
 
@@ -28,60 +27,30 @@ public class ABFKAttackState : EnemyAttackState
         _attackTimer = 0.0f;
         enemy.MoveEnemy(Vector3.zero);
 
-        if (enemy.AttackSelector == null)
+        if(enemy.CurrentAttack == null)
         {
-            Debug.LogError("AttackSelector is null on " + enemy.name, enemy);
-            return;
-        }
-
-        var ctx = AttackContext.Build(enemy, _playerTransform);
-
-        if (enemy.hasOpeningAttack && !openerUsed)
-        {
-            _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.openingAttackIndex);
-            openerUsed = true;
-        }
-        else if(enemy.IsFollowingUp)
-        {
-            Debug.Log("Follow Up triggered");
-            _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.CurrentFollowUp);
-            enemy.IsFollowingUp = false;
-        }
-        else if(enemy.IsBackswinging)
-        {
-            _currentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.backswingAttackIndex);
-            enemy.IsBackswinging = false;
-        }
-        else
-        {
-            _currentAttack = enemy.AttackSelector.Choose(ctx);
-        }
-
-        Debug.Log($"Chose: {(_currentAttack == null ? "NOTHING" : _currentAttack.name)} | distance {ctx.distance:F1} | hp {ctx.hpPercent:F2}");
-
-
-        if (_currentAttack == null)
-        {
-            // Nothing valid right now: reposition instead of forcing an attack
-            Debug.Log("No valid attack, going to ReadyState");
+            Debug.LogError(enemy.name + " has no current attack. Returning to Ready State");
             enemy.StateMachine.ChangeState(enemy.ReadyState);
             return;
         }
 
+        if(enemy.logStateTransitions)
+            Debug.Log($"Chose: {(enemy.CurrentAttack == null ? "NOTHING" : enemy.CurrentAttack.name)}");
+
         enemy.ResetAnimationTriggers();
 
-        enemy.SetAnimationInt("AttackNo", _currentAttack.attackNo);
+        enemy.SetAnimationInt("AttackNo", enemy.CurrentAttack.attackNo);
         enemy.SetAnimationTrigger("Attack");
         enemy.IsAttacking = true;
     }
 
     public override void ExitState()
     {
-        if (_currentAttack != null)
+        if (enemy.CurrentAttack != null)
         {
-            enemy.AttackSelector.RegisterUsed(_currentAttack);
-            enemy.RestTime = _currentAttack.restTime;
-            _currentAttack = null;
+            enemy.AttackSelector.RegisterUsed(enemy.CurrentAttack);
+            enemy.RestTime = enemy.CurrentAttack.restTime;
+            enemy.CurrentAttack = null;
         }
 
         enemy.SetAnimationInt("AttackNo", 0);
@@ -118,16 +87,15 @@ public class ABFKAttackState : EnemyAttackState
         {
             enemy.ResetAttackType();
 
-            if(_currentAttack.hasFollowUp)
+            if(enemy.CurrentAttack.hasFollowUp)
             {
-                enemy.AttackSelector.RegisterUsed(_currentAttack);
+                enemy.AttackSelector.RegisterUsed(enemy.CurrentAttack);
 
                 float random = Random.Range(0.0f, 1.0f);
 
-                if(random <= _currentAttack.followUpChance)
+                if(random <= enemy.CurrentAttack.followUpChance)
                 {
-                    enemy.IsFollowingUp = true;
-                    enemy.CurrentFollowUp = _currentAttack.followUpId;
+                    enemy.CurrentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.CurrentAttack.followUpId);
                     EnterState();
                 }
                 else

@@ -62,8 +62,30 @@ public class ABFKReadyState : EnemyReadyState
         {
             if (_restTimer <= 0.0f)
             {
-                enemy.StateMachine.ChangeState(enemy.AttackState);
-                return;
+                // Pick attack
+
+                if (enemy.AttackSelector == null)
+                {
+                    Debug.LogError("AttackSelector is null on " + enemy.name, enemy);
+                    return;
+                }
+
+                var ctx = AttackContext.Build(enemy, _playerTransform);
+
+                enemy.CurrentAttack = enemy.AttackSelector.Choose(ctx);
+
+                if (enemy.CurrentAttack == null)
+                {
+                    // Nothing valid right now: reposition instead of forcing an attack
+
+                    if(enemy.logStateTransitions)
+                        Debug.Log("No valid attack, continuing ReadyState");
+                }
+                else
+                {
+                    enemy.StateMachine.ChangeState(enemy.AttackState);
+                    return;
+                }
             }
 
             enemy.MoveEnemy(Vector3.zero);

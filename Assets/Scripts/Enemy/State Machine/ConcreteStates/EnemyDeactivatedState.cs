@@ -34,7 +34,10 @@ public class EnemyDeactivatedState : EnemyState
         if (enemy.isActivated)
         {
             if (enemy.hasOpeningAttack)
+            {
+                enemy.CurrentAttack = enemy.AttackSelector.ReturnAttackAtIndex(enemy.openingAttackIndex);
                 enemy.StateMachine.ChangeState(enemy.AttackState);
+            }
             else
                 enemy.StateMachine.ChangeState(enemy.IdleState);
         }
