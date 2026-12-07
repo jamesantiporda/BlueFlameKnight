@@ -14,6 +14,8 @@ public class ABFKReadyState : EnemyReadyState
 
     private float _speed = 0.75f;
 
+    private const int RANDOM_ATTACK_CHANCE = 3;
+
     public ABFKReadyState(Enemy enemy, EnemyStateMachine enemyStateMachine) : base(enemy, enemyStateMachine)
     {
         _playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
@@ -60,7 +62,9 @@ public class ABFKReadyState : EnemyReadyState
 
         if (_decisionTimer < 0.0f)
         {
-            if (_restTimer <= 0.0f)
+            int random_do_attack = Random.Range(0, RANDOM_ATTACK_CHANCE);
+
+            if (_restTimer <= 0.0f && random_do_attack != 0)
             {
                 // Pick attack
 
