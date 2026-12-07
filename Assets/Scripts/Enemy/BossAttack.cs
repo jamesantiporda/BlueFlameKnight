@@ -6,6 +6,7 @@ public class BossAttack : ScriptableObject
 {
     public int attackNo;
     public float cooldown = 4f;
+    public float restTime = 0f;
     public float baseWeight = 1f;
 
     public bool hasFollowUp;

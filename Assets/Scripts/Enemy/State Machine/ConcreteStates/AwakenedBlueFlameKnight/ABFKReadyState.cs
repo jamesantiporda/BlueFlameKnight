@@ -5,15 +5,14 @@ using UnityEngine;
 
 public class ABFKReadyState : EnemyReadyState
 {
-    private float _timer;
+    private float _restTimer;
+    private float _chaseTimer;
     private float _decisionTimer;
     private Transform _playerTransform;
     private int _decision;
     private PlayerController _playerController;
 
     private float _speed = 0.75f;
-
-    private int _decisionCount;
 
     public ABFKReadyState(Enemy enemy, EnemyStateMachine enemyStateMachine) : base(enemy, enemyStateMachine)
     {
@@ -34,7 +33,7 @@ public class ABFKReadyState : EnemyReadyState
 
         _decisionTimer = 0.0f;
         _decision = -1;
-        _decisionCount = 0;
+        _restTimer = enemy.RestTime;
 
         enemy.SetAnimationTrigger("Idle");
     }
@@ -48,6 +47,11 @@ public class ABFKReadyState : EnemyReadyState
     {
         base.FrameUpdate();
 
+        if(_restTimer > 0.0f)
+        {
+            _restTimer -= Time.deltaTime;
+        }
+
         Vector3 targetPosition = new Vector3(_playerTransform.position.x, 0f, _playerTransform.position.z);
 
         Vector3 targetDirection = (targetPosition - enemy.transform.position).normalized;
@@ -56,9 +60,7 @@ public class ABFKReadyState : EnemyReadyState
 
         if (_decisionTimer < 0.0f)
         {
-            _decisionCount++;
-
-            if (_decisionCount >= 2)
+            if (_restTimer <= 0.0f)
             {
                 enemy.StateMachine.ChangeState(enemy.AttackState);
                 return;
@@ -68,7 +70,9 @@ public class ABFKReadyState : EnemyReadyState
 
             // RETREAT DECISION
 
-            if (enemy.damageCounter >= enemy.damageThreshold)
+            float sqr_distance = (enemy.transform.position - targetPosition).sqrMagnitude;
+
+            if (enemy.damageCounter >= enemy.damageThreshold )
             {
                 int retreat_random = Random.Range(0, 4);
 
@@ -119,34 +123,32 @@ public class ABFKReadyState : EnemyReadyState
 
         //Debug.Log(_decisionTimer);
 
-        switch (_decision)
+        if(!enemy.UsesCharacterController)
         {
-            case 0:
-                if(!enemy.UsesCharacterController)
+            switch (_decision)
+            {
+                case 0:
                     enemy.MoveEnemy(enemy.transform.right * _speed * enemy.SprintSpeed);
-                break;
-            case 1:
-                if (!enemy.UsesCharacterController)
+                    break;
+                case 1:
                     enemy.MoveEnemy(-enemy.transform.right * _speed * enemy.SprintSpeed);
-                break;
-            case 2:
-                if (!enemy.UsesCharacterController)
+                    break;
+                case 2:
                     enemy.MoveEnemy(enemy.transform.forward * _speed * enemy.SprintSpeed);
-                break;
-            case 3:
-                if (!enemy.UsesCharacterController)
+                    break;
+                case 3:
                     enemy.MoveEnemy(-enemy.transform.forward * _speed * enemy.SprintSpeed);
-                break;
-            default:
-                break;
+                    break;
+                default:
+                    break;
+            }
         }
-
 
         if (!enemy.IsWithinStrikingDistance)
         {
-            _timer -= Time.deltaTime;
+            _chaseTimer -= Time.deltaTime;
 
-            if (_timer < 0)
+            if (_chaseTimer < 0)
             {
                 enemy.ResetAnimationTriggers();
                 enemy.StateMachine.ChangeState(enemy.ChaseState);
@@ -154,7 +156,7 @@ public class ABFKReadyState : EnemyReadyState
         }
         else
         {
-            _timer = 0.8f;
+            _chaseTimer = 0.8f;
         }
     }
 

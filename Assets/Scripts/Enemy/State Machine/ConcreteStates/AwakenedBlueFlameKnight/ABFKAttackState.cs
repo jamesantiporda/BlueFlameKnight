@@ -68,6 +68,8 @@ public class ABFKAttackState : EnemyAttackState
             return;
         }
 
+        enemy.ResetAnimationTriggers();
+
         enemy.SetAnimationInt("AttackNo", _currentAttack.attackNo);
         enemy.SetAnimationTrigger("Attack");
         enemy.IsAttacking = true;
@@ -78,6 +80,7 @@ public class ABFKAttackState : EnemyAttackState
         if (_currentAttack != null)
         {
             enemy.AttackSelector.RegisterUsed(_currentAttack);
+            enemy.RestTime = _currentAttack.restTime;
             _currentAttack = null;
         }
 

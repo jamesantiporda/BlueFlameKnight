@@ -129,6 +129,8 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMoveable, ITriggerCheckab
     public bool IsFollowingUp { get; set; } = false;
     public int CurrentFollowUp { get; set; }
 
+    public float RestTime { get; set; } = 0f;
+
     #endregion
 
     private void Awake()

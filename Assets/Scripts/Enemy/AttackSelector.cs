@@ -12,7 +12,7 @@ public class AttackSelector
     private float _globalNextAttack;
     private const int RecentMemory = 3;
 
-    public float GlobalCooldown = 1.0f;
+    public float GlobalCooldown = 0.0f;
 
     public AttackSelector(List<BossAttack> attacks)
     {

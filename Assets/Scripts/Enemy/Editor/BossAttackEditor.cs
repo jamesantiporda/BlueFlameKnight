@@ -12,6 +12,7 @@ public class BossAttackEditor : Editor
 
         EditorGUILayout.PropertyField(serializedObject.FindProperty("attackNo"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("cooldown"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("restTime"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("baseWeight"));
 
         EditorGUILayout.PropertyField(serializedObject.FindProperty("hasFollowUp"));
